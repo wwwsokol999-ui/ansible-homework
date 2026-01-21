@@ -1,0 +1,13 @@
+- name: Change MOTD message
+  hosts: local
+  become: true
+
+  tasks:
+    - name: Set MOTD message
+      copy:
+        content: |
+          Добро пожаловать!
+          Хост: {{ ansible_hostname }}
+          IP: {{ ansible_default_ipv4.address }}
+          Хорошего дня, системный администратор!
+        dest: /etc/motd

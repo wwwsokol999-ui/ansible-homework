@@ -1,0 +1,5 @@
+- name: Setup webserver
+  hosts: local
+  become: true
+  roles:
+    - webserver
